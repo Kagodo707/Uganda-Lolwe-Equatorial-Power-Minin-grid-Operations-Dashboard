@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uganda (Lolwe) Equatorial Power Mini Grid Operations Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-label="Equatorial Power logo">EP</div>
+        <div>
+          <div class="brand-name">Equatorial Power</div>
+          <h1>Uganda (Lolwe) Mini Grid Operations Dashboard</h1>
+        </div>
+      </div>
+      <div class="period-pill">Jan 2026 onward</div>
+    </header>
+
+    <main>
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <section class="dashboard-grid">
+        <div class="panel wide">
+          <div class="panel-head">
+            <h2>Monthly Performance</h2>
+            <span>Revenue, consumption, ARPU</span>
+          </div>
+          <canvas id="monthlyChart" height="260"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Planned vs Achieved</h2>
+            <span>May 2026</span>
+          </div>
+          <div id="targetList" class="target-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Weekly Consumption</h2>
+            <span>May 2026</span>
+          </div>
+          <canvas id="weeklyChart" height="260"></canvas>
+        </div>
+
+        <div class="panel wide">
+          <div class="panel-head">
+            <h2>Site Operations</h2>
+            <span>May 2026 village view</span>
+          </div>
+          <div class="table-wrap">
+            <table id="siteTable">
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Consumption kWh</th>
+                  <th>Active customers</th>
+                  <th>kWh / user</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Reliability</h2>
+            <span>Heartbeat-gap estimate</span>
+          </div>
+          <div class="reliability-gauge">
+            <div class="gauge-ring" id="uptimeGauge"><span></span></div>
+            <div class="reliability-copy">
+              <strong id="saidiValue"></strong>
+              <span>SAIDI hours/customer</span>
+              <strong id="saifiValue"></strong>
+              <span>SAIFI interruptions/customer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel notes-panel">
+        <div class="panel-head">
+          <h2>Source Notes</h2>
+          <span>Data quality and coverage</span>
+        </div>
+        <ul id="sourceNotes"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
