@@ -1,0 +1,174 @@
+{
+  "title": "Uganda (Lolwe) Equatorial Power Mini Grid Operations Dashboard",
+  "generated_at": "2026-06-07",
+  "planned_targets": {
+    "monthly_consumption_kwh": 15000,
+    "monthly_revenue_usd": 12000,
+    "uptime_percentage": 95,
+    "active_customers": 3500,
+    "arpu_usd": 3.5
+  },
+  "may_summary": {
+    "period": "May 2026",
+    "total_monthly_consumption_kwh": 11831.023,
+    "active_customers": 3286,
+    "revenue_column_h_usd": 7759.475714285714,
+    "arpu_usd_per_active_customer": 2.361,
+    "consumption_per_active_customer_kwh": 3.6,
+    "outage_method": "Inferred from customer-meter heartbeat gaps > 1 hour; outage duration = gap duration - expected 15-minute interval.",
+    "saifi_interruptions_per_active_customer": 54.9309,
+    "saidi_hours_per_active_customer": 260.6302,
+    "uptime_percentage": 64.969,
+    "downtime_percentage": 35.031,
+    "avg_downtime_hours_per_customer": 260.6302,
+    "raw_customer_reading_rows": 4759163,
+    "weekly": [
+      {
+        "week_number": 1,
+        "date_range": "May 1-7",
+        "weekly_consumption_kwh": 2704.633,
+        "weekly_active_customers": 3248
+      },
+      {
+        "week_number": 2,
+        "date_range": "May 8-14",
+        "weekly_consumption_kwh": 2728.475,
+        "weekly_active_customers": 3247
+      },
+      {
+        "week_number": 3,
+        "date_range": "May 15-21",
+        "weekly_consumption_kwh": 2582.753,
+        "weekly_active_customers": 3243
+      },
+      {
+        "week_number": 4,
+        "date_range": "May 22-28",
+        "weekly_consumption_kwh": 2685.805,
+        "weekly_active_customers": 3257
+      },
+      {
+        "week_number": 5,
+        "date_range": "May 29-31",
+        "weekly_consumption_kwh": 1129.357,
+        "weekly_active_customers": 3254
+      }
+    ],
+    "sites": [
+      {
+        "site": "Golofa",
+        "monthly_consumption_kwh": 5283.916,
+        "active_customers": 1355,
+        "reading_rows": 1632451,
+        "consumption_per_active_customer_kwh": 3.9
+      },
+      {
+        "site": "Kamwanga",
+        "monthly_consumption_kwh": 10.45,
+        "active_customers": 25,
+        "reading_rows": 18703,
+        "consumption_per_active_customer_kwh": 0.418
+      },
+      {
+        "site": "Kandenge",
+        "monthly_consumption_kwh": 2400.295,
+        "active_customers": 690,
+        "reading_rows": 1336446,
+        "consumption_per_active_customer_kwh": 3.479
+      },
+      {
+        "site": "Kisumu",
+        "monthly_consumption_kwh": 13.947,
+        "active_customers": 37,
+        "reading_rows": 13667,
+        "consumption_per_active_customer_kwh": 0.377
+      },
+      {
+        "site": "Labolo Resort",
+        "monthly_consumption_kwh": 91.47,
+        "active_customers": 1,
+        "reading_rows": 423,
+        "consumption_per_active_customer_kwh": 91.47
+      },
+      {
+        "site": "Mwango",
+        "monthly_consumption_kwh": 461.215,
+        "active_customers": 169,
+        "reading_rows": 349531,
+        "consumption_per_active_customer_kwh": 2.729
+      },
+      {
+        "site": "Mwangoda",
+        "monthly_consumption_kwh": 71.171,
+        "active_customers": 26,
+        "reading_rows": 53027,
+        "consumption_per_active_customer_kwh": 2.737
+      },
+      {
+        "site": "Singila",
+        "monthly_consumption_kwh": 3498.559,
+        "active_customers": 983,
+        "reading_rows": 1354915,
+        "consumption_per_active_customer_kwh": 3.559
+      }
+    ]
+  },
+  "monthly": [
+    {
+      "month": "Jan 2026",
+      "revenue_usd": 9520.70657142857,
+      "consumption_kwh": null,
+      "active_customers": null,
+      "arpu_usd": null,
+      "consumption_per_user_kwh": null,
+      "uptime_percentage": null,
+      "coverage_note": "Large January readings file exists; not recomputed in this dashboard build"
+    },
+    {
+      "month": "Feb 2026",
+      "revenue_usd": 10556.134285714286,
+      "consumption_kwh": null,
+      "active_customers": null,
+      "arpu_usd": null,
+      "consumption_per_user_kwh": null,
+      "uptime_percentage": null,
+      "coverage_note": "Partial site-level February files only"
+    },
+    {
+      "month": "Mar 2026",
+      "revenue_usd": 11798.705142857145,
+      "consumption_kwh": 21034.373,
+      "active_customers": 3295,
+      "arpu_usd": 3.581,
+      "consumption_per_user_kwh": 6.384,
+      "uptime_percentage": null,
+      "coverage_note": "Existing Lolwe individual consumption file: Lolwe Individual consumption - Mar 2026.csv"
+    },
+    {
+      "month": "Apr 2026",
+      "revenue_usd": 11726.726,
+      "consumption_kwh": 16810.592,
+      "active_customers": 3293,
+      "arpu_usd": 3.561,
+      "consumption_per_user_kwh": 5.105,
+      "uptime_percentage": null,
+      "coverage_note": "Existing Lolwe individual consumption file: Lolwe Individual consumption - Apr 2026.csv"
+    },
+    {
+      "month": "May 2026",
+      "revenue_usd": 7759.475714285714,
+      "consumption_kwh": 11831.023,
+      "active_customers": 3286,
+      "arpu_usd": 2.361,
+      "consumption_per_user_kwh": 3.6,
+      "uptime_percentage": 64.969,
+      "coverage_note": "Full available May merge; Butanira unavailable, Kamwanga/Labolo late-May reports unavailable"
+    }
+  ],
+  "source_notes": [
+    "Revenue uses the Lolwe Weekly Revenue Tracker, column H, as requested.",
+    "May readings were downloaded from SparkMeter Koios daily readings reports and merged with existing Week 1-3 local files.",
+    "Butanira had no May 2026 Koios report rows. Kamwanga Koios rows stop at May 17 and Labolo Resort rows stop at May 13; local Week 1-3 files were used for those sites.",
+    "SAIDI/SAIFI are telemetry-inferred from heartbeat gaps, not confirmed outage logs."
+  ]
+}

@@ -3,8 +3,10 @@ const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const threeDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
 
 async function loadData() {
-  const response = await fetch("data/dashboard-data.json");
-  return response.json();
+  const response = await fetch("feeds/Lolwe Dashboard.json");
+  if (response.ok) return response.json();
+  const fallback = await fetch("data/dashboard-data.json");
+  return fallback.json();
 }
 
 function formatValue(value, suffix = "") {
