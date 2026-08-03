@@ -1,97 +1,88 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Uganda (Lolwe) Equatorial Power Mini Grid Operations Dashboard</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="brand-lockup">
-        <img class="brand-logo" src="assets/ep-logo.png" alt="Equatorial Power logo" />
-        <div>
-          <div class="brand-name">Equatorial Power</div>
-          <h1>Uganda (Lolwe) Mini Grid Operations Dashboard</h1>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equatorial Power Uganda Lolwe mini-grid operations dashboard">
+  <title>Uganda — Lolwe Mini-grid Operations Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <img class="brand-logo" src="assets/ep-logo.png" alt="Equatorial Power logo">
+      <div>
+        <div class="eyebrow">Equatorial Power · Uganda</div>
+        <h1>Lolwe Mini-grid Operations Dashboard</h1>
+        <p>Village-level commercial, customer, energy and reliability performance</p>
       </div>
-      <div class="period-pill">Jan 2026 onward</div>
-    </header>
+    </div>
+    <div class="live-badge"><span></span> Live published data</div>
+  </header>
 
-    <main>
-      <section class="kpi-grid" id="kpiGrid"></section>
+  <main>
+    <section class="control-bar" aria-label="Dashboard controls">
+      <label>Reporting month
+        <select id="monthFilter"></select>
+      </label>
+      <label>Village
+        <select id="villageFilter"><option value="__ALL__">All operating villages</option></select>
+      </label>
+      <button id="refreshButton" type="button">Refresh data</button>
+      <div class="status-block">
+        <strong id="dataStatus">Loading live data…</strong>
+        <span id="lastUpdated"></span>
+      </div>
+    </section>
 
-      <section class="dashboard-grid">
-        <div class="panel wide">
-          <div class="panel-head">
-            <h2>Monthly Performance</h2>
-            <span>Revenue, consumption, ARPU</span>
-          </div>
-          <canvas id="monthlyChart" height="260"></canvas>
+    <section id="errorBanner" class="error-banner" hidden></section>
+    <section id="kpiGrid" class="kpi-grid" aria-label="Key performance indicators"></section>
+
+    <section class="dashboard-grid">
+      <article class="panel span-2">
+        <div class="panel-head"><div><h2>Consumption by village</h2><p>SparkMeter monthly energy delivered</p></div><span id="consumptionPeriod"></span></div>
+        <div class="chart-box"><canvas id="consumptionChart"></canvas></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><h2>Revenue by village</h2><p>Recorded collections in UGX</p></div></div>
+        <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><h2>Customer activity</h2><p>Active meters compared with customer base</p></div></div>
+        <div class="chart-box"><canvas id="customerChart"></canvas></div>
+      </article>
+
+      <article class="panel span-2">
+        <div class="panel-head"><div><h2>Consumption by customer category</h2><p>Households, businesses and institutions</p></div></div>
+        <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+      </article>
+
+      <article class="panel span-2">
+        <div class="panel-head"><div><h2>Village performance and data quality</h2><p>Commercial, customer and reliability indicators</p></div><button class="secondary" id="downloadCsv" type="button">Download visible CSV</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Village</th><th>Consumption</th><th>Revenue</th><th>Active / total</th><th>ARPU</th><th>Uptime</th><th>SAIFI</th><th>SAIDI</th><th>Data status</th>
+            </tr></thead>
+            <tbody id="metricsBody"></tbody>
+          </table>
         </div>
+      </article>
+    </section>
 
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Planned vs Achieved</h2>
-            <span>May 2026</span>
-          </div>
-          <div id="targetList" class="target-list"></div>
-        </div>
+    <section class="method-note">
+      <strong>Method note.</strong> Portfolio uptime is weighted by the number of reliability meters reporting in each village. Blank revenue is not treated as zero. Villages without usable readings remain visible and are excluded from calculated portfolio totals.
+    </section>
+  </main>
 
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Weekly Consumption</h2>
-            <span>May 2026</span>
-          </div>
-          <canvas id="weeklyChart" height="260"></canvas>
-        </div>
-
-        <div class="panel wide">
-          <div class="panel-head">
-            <h2>Site Operations</h2>
-            <span>May 2026 village view</span>
-          </div>
-          <div class="table-wrap">
-            <table id="siteTable">
-              <thead>
-                <tr>
-                  <th>Site</th>
-                  <th>Consumption kWh</th>
-                  <th>Active customers</th>
-                  <th>kWh / user</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h2>Reliability</h2>
-            <span>Heartbeat-gap estimate</span>
-          </div>
-          <div class="reliability-gauge">
-            <div class="gauge-ring" id="uptimeGauge"><span></span></div>
-            <div class="reliability-copy">
-              <strong id="saidiValue"></strong>
-              <span>SAIDI hours/customer</span>
-              <strong id="saifiValue"></strong>
-              <span>SAIFI interruptions/customer</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel notes-panel">
-        <div class="panel-head">
-          <h2>Source Notes</h2>
-          <span>Data quality and coverage</span>
-        </div>
-        <ul id="sourceNotes"></ul>
-      </section>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
+  <footer>
+    <span>Equatorial Power · Lolwe, Uganda</span>
+    <span>Sources: EP Monthly KPIs 2026 · auto-refresh every 5 minutes</span>
+  </footer>
+</body>
 </html>
